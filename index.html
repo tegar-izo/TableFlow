@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TableFlow — Peta Meja</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15M15 6v15"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
+  <symbol id="i-chevrondown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">T</div>
+      <div class="brand-text"><b>TableFlow</b><small>Restaurant OS</small></div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Tutup menu"><svg class="icon"><use href="#i-x"/></svg></button>
+    </div>
+
+    <button class="workspace" id="workspace">
+      <span class="workspace-logo">DR</span>
+      <span class="workspace-text"><b>Demo Restaurant</b><small>Cabang Pusat · Jakarta</small></span>
+      <svg class="icon workspace-caret"><use href="#i-chevrondown"/></svg>
+    </button>
+
+    <nav class="nav" aria-label="Navigasi utama">
+      <p class="nav-label">Operasional</p>
+      <button class="nav-item active"><svg class="icon"><use href="#i-map"/></svg><span>Peta Meja</span></button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="profile">
+        <div class="avatar">AD</div>
+        <div class="profile-text"><b>Admin Demo</b><small>Administrator</small></div>
+        <button class="icon-btn" aria-label="Opsi akun"><svg class="icon"><use href="#i-more"/></svg></button>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Buka menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+      <div class="crumb"><span>Demo Restaurant</span><b>Peta Meja</b></div>
+      <div class="topbar-actions">
+        <span class="connection"><i></i><span>Kamera aktif</span></span>
+        <div class="avatar top-avatar">AD</div>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="view active">
+        <div class="view-head">
+          <div>
+            <p class="eyebrow">LIVE FLOOR</p>
+            <h1>Peta Meja</h1>
+            <p class="muted">Status meja diperbarui dari kamera area makan. Pilih meja untuk melihat detail.</p>
+          </div>
+          <div class="view-actions">
+            <span class="connection"><i></i> Kamera aktif</span>
+            <button class="btn ghost" id="refreshFloor">
+              <svg class="icon"><use href="#i-clock"/></svg>Perbarui
+            </button>
+          </div>
+        </div>
+
+        <div class="panel floor-panel">
+          <div class="panel-head floor-head">
+            <div><h2>Denah area makan</h2><p class="muted">Pilih meja pada denah untuk melihat detail dan memperbarui statusnya.</p></div>
+            <div class="floor-controls">
+              <div class="floor-tabs" role="group" aria-label="Pilih lantai">
+                <button class="floor-tab active" data-floor="Lantai 1">Lantai 1</button>
+                <button class="floor-tab" data-floor="Lantai 2">Lantai 2</button>
+                <button class="floor-tab" data-floor="Lantai 3">Lantai 3</button>
+              </div>
+              <span class="camera-state" id="cameraState"><i></i> Kamera online</span>
+            </div>
+          </div>
+          <div class="legend">
+            <span><i class="ready"></i>Siap digunakan</span>
+            <span><i class="occupied"></i>Terisi</span>
+            <span><i class="inspect"></i>Perlu diperiksa</span>
+            <span><i class="clean"></i>Sedang dibersihkan</span>
+          </div>
+          <div class="map-layout">
+            <div class="floor-map-wrap">
+              <div class="map-meta"><span id="mapTitle">LANTAI 1 · AREA MAKAN</span><span>Denah ilustratif</span></div>
+              <div class="floor-map" id="floorMap">
+                <div class="map-wall wall-top"></div>
+                <div class="map-wall wall-left"></div>
+                <div class="map-wall wall-right"></div>
+                <div class="map-zone-label label-window">JENDELA</div>
+                <div class="map-zone-label label-counter">AREA SERVIS / COUNTER</div>
+                <div class="map-zone-label label-entrance">PINTU MASUK</div>
+                <div class="map-aisle">JALUR SIRKULASI</div>
+                <div id="tableNodes"></div>
+              </div>
+              <p class="map-caption">Posisi dan jumlah meja merupakan simulasi tata letak. Sesuaikan dengan denah lokasi sebenarnya.</p>
+            </div>
+            <aside class="table-detail" id="tableDetail"></aside>
+          </div>
+        </div>
+
+        <div class="lower-grid">
+          <article class="panel">
+            <div class="panel-head"><div><h2>Aktivitas meja</h2><p class="muted">Perubahan status terbaru.</p></div></div>
+            <div id="floorActivity" class="activity-list"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><h2>Status kamera</h2><p class="muted">Koneksi perangkat per zona</p></div><span class="live">MONITORING</span></div>
+            <div class="zone"><div class="zone-icon">01</div><div class="zone-info"><b>Lantai 1</b><small>Kamera area makan</small></div><span class="online">Online</span></div>
+            <div class="zone"><div class="zone-icon">02</div><div class="zone-info"><b>Lantai 2</b><small>Kamera area makan</small></div><span class="online">Online</span></div>
+            <div class="zone"><div class="zone-icon">03</div><div class="zone-info"><b>Lantai 3</b><small>Data terakhir 11 menit lalu</small></div><span class="stale">Stale</span></div>
+            <div class="note"><b>Catatan sistem</b><p>Jika kamera terputus atau data terlambat, status meja ditandai perlu verifikasi. Sistem tidak otomatis menganggap meja kosong.</p></div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
