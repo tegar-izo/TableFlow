@@ -1,6 +1,6 @@
 # TableFlow — Peta Meja
 
-Dashboard operasional restoran dengan tampilan bergaya DineAssist, dibangun di atas konsep [TableFlow Dashboard](https://github.com/tegar-izo/tableflow-dashboard). Fitur sengaja dipangkas menjadi satu layar saja: pemantauan meja.
+Dashboard operasional restoran dengan tampilan bergaya DineAssist, dibangun di atas konsep [DineAssist](https://github.com/Akashchalla/DineAssist). Fitur sengaja dipangkas menjadi satu layar saja: pemantauan meja.
 
 ## Halaman
 
